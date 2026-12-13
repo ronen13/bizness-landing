@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מענק בקליק | 50% הנחה לתקופה של עד שנה, ללא התחייבות</title>
+<meta name="description" content="הטבה ללקוחות לוח ההטבות BIZנס: 50% הנחה על מנוי מענק בקליק לתקופה של עד שנה, ללא התחייבות. מערכת שמאתרת מענקים וקרנות שמתאימים לעסק שלך.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f1f3d; --navy-2:#16294f; --navy-3:#1f3866;
+    --gold:#c9a24a; --gold-2:#e2c27a; --gold-soft:#f6edd6;
+    --ink:#1b2333; --muted:#5b6577; --line:#e4e1d8; --bg:#faf8f3; --white:#fff;
+    --ok:#2f7d4f; --err:#b3362f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Assistant',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px}
+  h1,h2,h3{font-family:'Frank Ruhl Libre',serif;line-height:1.2;color:var(--navy)}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* header */
+  header{background:var(--navy);color:#fff}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;color:#fff}
+  .brand-mark{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold-2));display:grid;place-items:center;color:var(--navy);font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:20px}
+  .brand small{display:block;font-weight:400;font-size:12px;opacity:.7;margin-top:-4px}
+  .bar .cta-mini{background:var(--gold);color:var(--navy);text-decoration:none;font-weight:700;padding:9px 18px;border-radius:999px;font-size:15px}
+
+  /* hero */
+  .hero{background:radial-gradient(1200px 500px at 85% -10%,var(--navy-3),transparent 60%),var(--navy);color:#fff;padding:56px 0 88px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-block;border:1px solid rgba(226,194,122,.5);color:var(--gold-2);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;margin-bottom:20px}
+  .hero h1{color:#fff;font-size:clamp(34px,5vw,56px);font-weight:900;margin-bottom:18px}
+  .hero h1 em{font-style:normal;color:var(--gold-2)}
+  .hero p.lead{font-size:19px;opacity:.9;max-width:560px;margin-bottom:28px}
+  .btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;text-decoration:none;padding:15px 30px;border-radius:12px;font-size:18px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+  .btn:hover{background:var(--gold-2);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);margin-inline-start:10px}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+  .price-card{background:#fff;color:var(--ink);border-radius:20px;padding:30px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);border-top:6px solid var(--gold)}
+  .price-card .tag{font-size:14px;color:var(--muted);font-weight:600}
+  .price-card .big{font-family:'Frank Ruhl Libre',serif;font-size:64px;font-weight:900;color:var(--navy);line-height:1;margin:8px 0 4px}
+  .price-card .big span{font-size:24px}
+  .price-card .sub{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px}
+  .price-card .list-price{color:var(--muted);font-size:15px;padding:12px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin-bottom:16px}
+  .price-card ul{list-style:none;display:grid;gap:8px}
+  .price-card li{padding-inline-start:26px;position:relative;font-size:16px}
+  .price-card li::before{content:"✓";position:absolute;right:0;color:var(--gold);font-weight:800}
+
+  /* sections */
+  section{padding:80px 0}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 44px}
+  .sec-head h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+  .sec-head p{color:var(--muted);font-size:18px}
+  .kicker{color:var(--gold);font-weight:800;letter-spacing:.04em;font-size:14px;display:block;margin-bottom:8px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+  .card .ico{width:46px;height:46px;border-radius:12px;background:var(--gold-soft);display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+  .card h3{font-size:22px;margin-bottom:8px}
+  .card p{color:var(--muted)}
+
+  .offer{background:#fff;border-block:1px solid var(--line)}
+  .offer-box{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .offer-box h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:16px}
+  .offer-box p{color:var(--muted);margin-bottom:14px}
+  .terms{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .terms h3{font-size:20px;margin-bottom:12px}
+  .terms dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px}
+  .terms dt{font-weight:700;color:var(--navy)}
+  .terms dd{color:var(--ink)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+  .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 26px 26px}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;right:24px;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--gold-2);display:grid;place-items:center;font-weight:800;font-family:'Frank Ruhl Libre',serif;font-size:20px}
+  .step h3{font-size:20px;margin:6px 0 8px}
+  .step p{color:var(--muted)}
+
+  .about{background:var(--navy);color:#fff}
+  .about h2{color:#fff}
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+  .about p{opacity:.88;margin-bottom:14px}
+  .about .facts{display:grid;gap:14px}
+  .about .fact{border:1px solid rgba(226,194,122,.35);border-radius:14px;padding:18px 20px}
+  .about .fact b{display:block;color:var(--gold-2);font-size:18px;margin-bottom:2px}
+  .about .fact span{opacity:.8;font-size:15px}
+
+  /* form */
+  .form-sec{background:linear-gradient(180deg,var(--bg),var(--gold-soft))}
+  .form-card{max-width:720px;margin:0 auto;background:#fff;border-radius:20px;padding:40px;box-shadow:0 20px 50px -25px rgba(15,31,61,.35);border:1px solid var(--line)}
+  .form-card h2{font-size:32px;text-align:center;margin-bottom:6px}
+  .form-card .sub{text-align:center;color:var(--muted);margin-bottom:26px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+  .field label{font-weight:700;font-size:15px;color:var(--navy)}
+  .field input,.field select,.field textarea{font-family:inherit;font-size:16px;padding:12px 14px;border:1px solid #d3d0c6;border-radius:10px;background:#fff;color:var(--ink)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:4px 0 20px}
+  .consent input{margin-top:5px;accent-color:var(--navy)}
+  .form-card .btn{width:100%;font-size:19px;padding:16px}
+  .msg{display:none;margin-top:16px;padding:14px;border-radius:10px;text-align:center;font-weight:600}
+  .msg.ok{display:block;background:#e9f5ee;color:var(--ok)}
+  .msg.err{display:block;background:#fbeceb;color:var(--err)}
+
+  .faq{max-width:800px;margin:0 auto}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:18px;list-style:none}
+  summary::after{content:"+";float:left;color:var(--gold);font-size:22px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin-top:10px}
+
+  footer{background:#0a162d;color:rgba(255,255,255,.7);padding:30px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer a{color:var(--gold-2);text-decoration:none}
+
+  @media (max-width:900px){
+    .hero-grid,.offer-box,.about-grid{grid-template-columns:1fr}
+    .cards,.steps{grid-template-columns:1fr}
+    .steps{gap:34px}
+    .grid2{grid-template-columns:1fr}
+    .btn-ghost{margin:12px 0 0}
+    .form-card{padding:28px 20px}
+    section{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <div class="brand-mark">₪</div>
+      <div>מענק בקליק<small>by Inno-Tech</small></div>
+    </a>
+    <a class="cta-mini" href="#lead">למימוש ההטבה</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">הטבה ללקוחות לוח ההטבות BIZנס של הסוכנות לעסקים קטנים ובינוניים</span>
+      <h1>מענק בקליק:<br><em>50% הנחה</em> לתקופה של עד שנה, ללא התחייבות</h1>
+      <p class="lead">מערכת שמאתרת עבור העסק שלך מענקים, קרנות ומסלולי סיוע שמתאימים לו, ומעדכנת אותך בכל פעם שנפתחת הזדמנות חדשה. בלי לחפש לבד ובלי לפספס.</p>
+      <a class="btn" href="#lead">אני רוצה את ההטבה</a>
+      <a class="btn btn-ghost" href="#how">איך זה עובד?</a>
+    </div>
+
+    <aside class="price-card" aria-label="פרטי ההטבה">
+      <div class="tag">ההטבה ללקוחות לוח ההטבות BIZנס</div>
+      <div class="big">50% <span>הנחה</span></div>
+      <div class="sub">לתקופה של עד שנה, ללא התחייבות</div>
+      <div class="list-price">מחירון: 19.9 ש"ח לחודש</div>
+      <ul>
+        <li>איתור מענקים ומסלולי סיוע המותאמים לעסק</li>
+        <li>עדכון שוטף על התאמות חדשות</li>
+        <li>ללא התחייבות, אפשר להפסיק בכל עת</li>
+      </ul>
+    </aside>
+  </div>
+</div>
+
+<!-- WHAT IT IS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">מה זה מענק בקליק</span>
+      <h2>כל המענקים שרלוונטיים לעסק שלך, במקום אחד</h2>
+      <p>אלפי עסקים קטנים ובינוניים זכאים לכספי מענקים ולתמיכות, אבל לא מגיעים אליהם כי המידע מפוזר, מסובך ומשתנה כל הזמן. מענק בקליק עושה את העבודה בשבילך.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="ico">🎯</div>
+        <h3>התאמה לפי פרופיל העסק</h3>
+        <p>ממלאים שאלון התאמה קצר על העסק, והמערכת מסננת מתוך מאגר המענקים רק את מה שרלוונטי לתחום, לשלב ולגודל העסק.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔔</div>
+        <h3>עדכון על כל הזדמנות חדשה</h3>
+        <p>נפתח קול קורא חדש שמתאים לך? הוא יופיע בדוח שלך מסומן כ"חדש", כדי שתוכל להגיש בזמן ולא לגלות אחרי שהמועד עבר.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📋</div>
+        <h3>מידע ברור וממוקד</h3>
+        <p>לכל התאמה מקבלים את עיקרי המסלול: למי הוא מיועד, מה גובה התמיכה ומה מועד ההגשה, כדי להחליט מהר אם להתקדם.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER DETAILS -->
+<section class="offer">
+  <div class="wrap offer-box">
+    <div>
+      <span class="kicker">מה כוללת ההטבה</span>
+      <h2>מנוי מלא למענק בקליק, בחצי מחיר</h2>
+      <p>לקוחות לוח ההטבות BIZנס של הסוכנות לעסקים קטנים ובינוניים מקבלים 50% הנחה על המנוי החודשי למערכת מענק בקליק, לתקופה של עד שנה.</p>
+      <p>המנוי כולל גישה מלאה למערכת: שאלון התאמה, דוח מענקים מותאם אישית לעסק ועדכונים שוטפים על התאמות חדשות.</p>
+      <p>אין התחייבות: אפשר להפסיק את המנוי בכל שלב.</p>
+    </div>
+    <div class="terms">
+      <h3>תנאי ההטבה</h3>
+      <dl>
+        <dt>ההטבה</dt><dd>50% הנחה לתקופה של עד שנה, ללא התחייבות</dd>
+        <dt>מחירון</dt><dd>19.9 ש"ח לחודש</dd>
+        <dt>זכאות</dt><dd>לקוחות לוח ההטבות BIZנס של הסוכנות לעסקים קטנים ובינוניים</dd>
+        <dt>מימוש</dt><dd>השארת פרטים בטופס בעמוד זה</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">איך מממשים</span>
+      <h2>שלושה צעדים פשוטים</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>משאירים פרטים</h3>
+        <p>ממלאים את הטופס בתחתית העמוד. לוקח פחות מדקה.</p>
+      </div>
+      <div class="step">
+        <h3>אנחנו מפעילים את ההטבה</h3>
+        <p>נציג שלנו יחזור אליך, יפתח עבורך חשבון ויחיל את ההנחה על המנוי.</p>
+      </div>
+      <div class="step">
+        <h3>מקבלים התאמות</h3>
+        <p>ממלאים את שאלון ההתאמה ומתחילים לקבל את המענקים שמתאימים לעסק שלך.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="kicker">מי אנחנו</span>
+      <h2>Inno-Tech: ייעוץ מענקים וטכנולוגיה</h2>
+      <p>מענק בקליק פותחה על ידי Inno-Tech, חברת ייעוץ מענקים ו-CTO as a Service בהובלת ד"ר רונן חן, שמלווה סטארטאפים, עסקים, עמותות ורשויות מקומיות באיתור מקורות מימון ובהגשה אליהם.</p>
+      <p>את הניסיון שצברנו בליווי הגשות הפכנו למערכת שמאפשרת לכל עסק לדעת אילו מענקים רלוונטיים לו, בלי לשלם על ייעוץ מלא כבר מהשלב הראשון.</p>
+      <p><a href="https://inno-tech.co.il" target="_blank" rel="noopener" style="color:var(--gold-2)">לאתר Inno-Tech ←</a></p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>מומחיות במענקים</b><span>ליווי הגשות לרשות החדשנות, קרנות ומסלולי סיוע</span></div>
+      <div class="fact"><b>טכנולוגיה מבוססת AI</b><span>התאמה חכמה בין פרופיל העסק למסלולי המימון</span></div>
+      <div class="fact"><b>מותאם לעסקים בישראל</b><span>מענקים ותמיכות ממשלתיים, ציבוריים ופרטיים</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-sec" id="lead">
+  <div class="wrap">
+    <div class="form-card">
+      <h2>למימוש ההטבה</h2>
+      <p class="sub">השאר פרטים ונחזור אליך להפעלת 50% הנחה לתקופה של עד שנה, ללא התחייבות.</p>
+      <form id="leadForm" novalidate>
+        <div class="grid2">
+          <div class="field"><label for="name">שם מלא *</label><input id="name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="business">שם העסק *</label><input id="business" name="business" required autocomplete="organization"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="phone">טלפון *</label><input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
+          <div class="field"><label for="email">אימייל *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="sector">תחום העסק</label>
+            <select id="sector" name="sector">
+              <option value="">בחר תחום</option>
+              <option>תעשייה וייצור</option>
+              <option>טכנולוגיה והייטק</option>
+              <option>מסחר וקמעונאות</option>
+              <option>שירותים</option>
+              <option>תיירות ומסעדנות</option>
+              <option>חקלאות ומזון</option>
+              <option>בנייה ותשתיות</option>
+              <option>אחר</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="size">מספר עובדים</label>
+            <select id="size" name="size">
+              <option value="">בחר</option>
+              <option>עצמאי / 1</option>
+              <option>2–10</option>
+              <option>11–50</option>
+              <option>51–250</option>
+              <option>מעל 250</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="notes">משהו שחשוב לנו לדעת? (לא חובה)</label><textarea id="notes" name="notes" rows="3"></textarea></div>
+
+        <!-- tracking -->
+        <input type="hidden" name="source" value="BIZness">
+        <input type="hidden" name="utm_source" id="utm_source">
+        <input type="hidden" name="utm_medium" id="utm_medium">
+        <input type="hidden" name="utm_campaign" id="utm_campaign">
+        <input type="hidden" name="page" id="page">
+        <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
+        <label class="consent"><input type="checkbox" id="consent" name="consent" required>
+          <span>אני מאשר/ת ש-Inno-Tech תיצור איתי קשר בנוגע להטבה ולשירותי מענק בקליק. *</span></label>
+
+        <button class="btn" type="submit" id="submitBtn">שלחו לי את ההטבה</button>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">שאלות נפוצות</span><h2>כל מה שרצית לדעת</h2></div>
+    <div class="faq">
+      <details><summary>מי זכאי להטבה?</summary><p>לקוחות לוח ההטבות BIZנס של הסוכנות לעסקים קטנים ובינוניים.</p></details>
+      <details><summary>מה גובה ההנחה ולכמה זמן?</summary><p>50% הנחה לתקופה של עד שנה, ללא התחייבות. מחירון המנוי: 19.9 ש"ח לחודש.</p></details>
+      <details><summary>האם יש התחייבות?</summary><p>לא. אפשר להפסיק את המנוי בכל שלב.</p></details>
+      <details><summary>האם המערכת מגישה את הבקשה למענק בשבילי?</summary><p>מענק בקליק מאתרת ומציגה את המענקים שמתאימים לעסק. אם תרצה ליווי בהגשה עצמה, צוות Inno-Tech יכול לתת לך הצעה נפרדת.</p></details>
+      <details><summary>איך מממשים?</summary><p>משאירים פרטים בטופס בעמוד זה, ואנחנו חוזרים אליך להפעלת ההטבה.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> Inno-Tech · מענק בקליק</div>
+    <div><a href="https://inno-tech.co.il" target="_blank" rel="noopener">inno-tech.co.il</a></div>
+  </div>
+</footer>
+
+<script>
+  // === הגדרה: כתובת ה-Web App של Google Apps Script שמקבל את הלידים ===
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbxWyO7tSSRiwbagGw22AipzETD5_DXlkctNbHsNa8YXb6sF0k7iCV7Gk3B2yEgkLwU3ng/exec";
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // UTM / tracking
+  const qs = new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign'].forEach(k=>{
+    document.getElementById(k).value = qs.get(k) || (k==='utm_source' ? 'bizness' : '');
+  });
+  document.getElementById('page').value = location.href;
+
+  const form = document.getElementById('leadForm');
+  const msg  = document.getElementById('msg');
+  const btn  = document.getElementById('submitBtn');
+
+  function show(type, text){ msg.className = 'msg ' + type; msg.textContent = text; }
+
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    if (form.website.value) return; // honeypot
+    const name=form.name.value.trim(), biz=form.business.value.trim(),
+          phone=form.phone.value.trim(), email=form.email.value.trim();
+    if(!name||!biz||!phone||!email){ show('err','נא למלא את כל שדות החובה.'); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ show('err','כתובת האימייל אינה תקינה.'); return; }
+    if(phone.replace(/\D/g,'').length < 9){ show('err','מספר הטלפון אינו תקין.'); return; }
+    if(!form.consent.checked){ show('err','נא לאשר יצירת קשר.'); return; }
+
+    if (!ENDPOINT.startsWith('https://')) { show('err','הטופס עדיין לא מחובר. יש להגדיר ENDPOINT.'); return; }
+    btn.disabled = true; btn.textContent = 'שולח...';
+    const data = new FormData(form); data.delete('website');
+    data.append('timestamp', new Date().toLocaleString('he-IL',{timeZone:'Asia/Jerusalem'}));
+    try{
+      // שליחה כ-urlencoded: Apps Script מפענח רק פורמט זה לתוך e.parameter
+      await fetch(ENDPOINT, { method:'POST', mode:'no-cors',
+        headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+        body:new URLSearchParams(data).toString() });
+      form.reset();
+      show('ok','תודה! הפרטים התקבלו, ונחזור אליך בהקדם להפעלת ההטבה.');
+      if (window.gtag) gtag('event','generate_lead',{source:'bizness'});
+    }catch(err){
+      show('err','משהו השתבש בשליחה. אפשר לנסות שוב או לפנות אלינו דרך inno-tech.co.il');
+    }finally{
+      btn.disabled = false; btn.textContent = 'שלחו לי את ההטבה';
+    }
+  });
+</script>
+</body>
+</html>
